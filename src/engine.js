@@ -52,7 +52,7 @@ function canRun(cmd, pre, code) {
 /**
  * 按优先级找一个能用 Pillow 的 Python：
  * 1. plugin 配置里的 `python`（或环境变量 DSH_VISION_PYTHON）
- * 2. 托管 venv（scripts/setup.ps1 或 setup.sh 建的）
+ * 2. 托管 venv（scripts/setup.mjs 建的）
  * 3. Windows: `py -3` → `python`；其它平台: `python3` → `python`
  * 找不到返回 null（调用方给出安装指引）。
  */
@@ -76,7 +76,7 @@ export function resolvePython(config = {}) {
 
 /** 给用户看的安装提示（找不到 Python / 缺 Pillow 时用） */
 export const SETUP_HINT =
-  '没有找到带 Pillow 的 Python。在插件目录跑 scripts/setup.ps1（Windows）或 scripts/setup.sh（macOS/Linux），'
+  '没有找到带 Pillow 的 Python。在插件目录跑 node scripts/setup.mjs，'
   + '或把环境变量 DSH_VISION_PYTHON 指向一个装了 Pillow 的 python，或者 plugin 配置里写 python: <路径>。'
   + '快速手动安装：python -m venv .venv && .venv\\Scripts\\pip install -i https://pypi.tuna.tsinghua.edu.cn/simple pillow numpy rapidocr_onnxruntime';
 

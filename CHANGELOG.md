@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (2026-12-18)
+
+- Packaging fix: include `cordis.patch.yml` in the npm `files` whitelist. Without it,
+  `pnpm add file:` copies a package whose declared bundle patch is missing, and DSH
+  skips the bundle (no `vision_local_*` tools).
+- README: warn that npm's `dsh-vision-local` is a different project; install from a
+  clone with `link:`/`file:` instead of `npm add` / `dsh plugin add dsh-vision-local`.
+- Setup hint now points to `scripts/setup.mjs` (there is no `setup.ps1`/`setup.sh`).
+
 ## 0.1.0 (2026-12-18)
 
 Initial release.

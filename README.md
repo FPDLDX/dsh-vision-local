@@ -1,4 +1,4 @@
-﻿# dsh-vision-local
+# dsh-vision-local
 
 **给 DeepSeek Harness（DSH）用的本地识图工具**：PP-OCR 文字识别、按文字定位、裁剪放大、n×n 切块、图片信息探测。
 
@@ -30,23 +30,29 @@
 
 ### 方式 A：作为 DSH 插件（推荐）
 
+> **注意：npm 上的 `dsh-vision-local` 是另一个项目（作者 glorynpm），不是本仓库。**
+> 不要运行 `npm install dsh-vision-local` 或 `dsh plugin add dsh-vision-local`，那会装错包。
+> 请先 `git clone` 本仓库，再用本地路径（`link:` 或 `file:`）安装。
+
 ```bash
-# 1. 装插件（profile 看你现在跑的是哪个：web 还是 desktop）
-npx -y @deepseek-ai/dsh plugin --profile desktop add dsh-vision-local
+# 1. 克隆本仓库（不要用 npm 上的同名包）
+git clone https://github.com/FPDLDX/dsh-vision-local.git
 
-# 如果 CLI 不可用，手工等价：
-cd ~/.dsh/profiles/<profile>
-pnpm add dsh-vision-local --registry=https://registry.npmmirror.com
-# 再把 "dsh-vision-local" 加进 package.json 的 dsh.profile.bundles
+# 2. 把本地目录装进正在使用的 profile（web / desktop 看你现在跑哪个）
+dsh plugin --profile <profile> add link:<克隆目录的绝对路径>
 
-# 2. 建 Python 环境（一次）
-cd node_modules/dsh-vision-local
-node scripts/setup.mjs        # 创建 ~/.dsh/cache/dsh-vision-local/venv 并安装依赖
+# 没有 dsh 命令时，在 ~/.dsh/profiles/<profile> 下手工等价：
+#   pnpm add link:<克隆目录的绝对路径>
+#   再把 "dsh-vision-local" 加进该 profile 的 package.json 的 dsh.profile.bundles
+# （用 pnpm add file:<路径> 也可以，0.1.1 起 cordis.patch.yml 已在 files 白名单里）
 
-# 3. 重启 DSH
+# 3. 建 Python 环境（一次）
+node <克隆目录的绝对路径>/scripts/setup.mjs   # 创建 ~/.dsh/cache/dsh-vision-local/venv 并安装依赖
+
+# 4. 重启 DSH
 ```
 
-安装脚本会建一个托管 venv（`~/.dsh/cache/dsh-vision-local/venv`）并装 `pillow numpy rapidocr_onnxruntime`，先走清华镜像，失败再回退 PyPI。
+安装脚本会建一个托管 venv（`~/.dsh/cache/dsh-vision-local/venv`）并装 `pillow numpy rapidocr_onnxruntime`，先走清华镜像，失败再回退 PyPI。`link:` 安装时 `node_modules/dsh-vision-local` 指向克隆目录，目录里的 `cordis.patch.yml` 必须在，否则 DSH 会跳过这个 bundle。
 
 ### 方式 B：作为标准 MCP 服务器（Claude Desktop / 其它 MCP 客户端）
 

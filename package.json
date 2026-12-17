@@ -1,6 +1,6 @@
 {
   "name": "dsh-vision-local",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local, offline vision tools for DeepSeek Harness (DSH): PP-OCR text extraction, text locate, crop+upscale, n×n tiling and image probing. No API key, no network.",
   "type": "module",
   "main": "./src/index.js",
@@ -11,7 +11,9 @@
   "files": [
     "src",
     "python",
+    "!python/out",
     "scripts",
+    "cordis.patch.yml",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
